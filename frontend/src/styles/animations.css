@@ -1,0 +1,7 @@
+/* Slower, calmer motion layer — loaded after global.css */
+.rv{transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+section{padding:16vh 6vw}
+.proc{height:700vh;padding:0}
+.bar{width:100%;transform:scaleX(0);transform-origin:left;transition:none;will-change:transform}
+.trav,.pc,.chip,.card,.chat{will-change:transform}
+@media(max-width:820px){.proc{height:380vh}section{padding:12vh 6vw}}
