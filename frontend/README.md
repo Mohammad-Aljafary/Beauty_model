@@ -10,7 +10,7 @@ An interactive website for a cosmetic product recommender system. It guides user
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 20.19+ on the 20.x line, or 22.12+
 - npm 9 or newer
 
 ## Getting started
@@ -21,6 +21,8 @@ npm run dev
 ```
 
 Then open the local URL shown in the terminal.
+
+The recommendation form and assistant call the backend at `http://localhost:8000` by default. Start the backend as described in [its README](../backend/README.md). Set `VITE_API_URL` to a different API origin if needed. Chat also needs a `GROQ_API_KEY` on the backend.
 
 ## Scripts
 
@@ -44,8 +46,8 @@ src/
 
 ## Status
 
-- Product cards use sample data and are labelled as such.
-- The assistant is a UI prototype with no AI backend connected yet.
+- Product cards show results returned by the recommendation API.
+- The assistant can search for new recommendations through chat, even without using the form first.
 
 ## Accessibility
 

@@ -1,5 +1,7 @@
 # Cosmetics Recommendation Chatbot Backend Plan
 
+This original design sketch is superseded by the implemented API described in [backend/README.md](backend/README.md). The supplied model bundle uses precomputed `.npy` and `.npz` arrays rather than the serialized estimator proposed below.
+
 ## Goal
 
 Plan a FastAPI backend for the cosmetics product catalog and recommendation system, with LangChain orchestrating an LLM that can call product-search and recommendation tools. The chat response will stream to clients using Server-Sent Events (SSE). This plan does not implement the backend.

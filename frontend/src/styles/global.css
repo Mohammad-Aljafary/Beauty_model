@@ -458,6 +458,34 @@ section {
   gap: 2rem;
   margin-top: 3rem;
 }
+.recommend-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  max-width: 1000px;
+  align-items: end;
+}
+.recommend-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+.recommend-form input,
+.recommend-form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--mauve);
+  border-radius: 8px;
+  background: var(--ivory);
+  color: var(--char);
+  font: inherit;
+}
+.recommend-form .btn:disabled,
+.inp .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .pic {
   transition: translate 0.5s;
 }
@@ -532,7 +560,7 @@ section {
   margin: 1.2rem auto 2.5rem;
 }
 .chat {
-  width: min(560px, 100%);
+  width: min(760px, 100%);
   background: var(--ivory);
   border-radius: 28px;
   padding: 1.4rem;
@@ -558,7 +586,7 @@ section {
   display: grid;
   gap: 0.7rem;
   padding: 1.2rem 0;
-  max-height: 300px;
+  max-height: 480px;
   overflow: auto;
 }
 .m {
@@ -571,6 +599,66 @@ section {
 .m.u {
   justify-self: end;
   background: var(--pink);
+}
+.assistant-message {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #fff8f4;
+  overflow-wrap: anywhere;
+}
+.assistant-message h1,
+.assistant-message h2,
+.assistant-message h3 {
+  font: 500 1.2rem/1.3 var(--serif);
+  margin: 0 0 0.7rem;
+}
+.assist .assistant-message p {
+  max-width: none;
+  margin: 0 0 0.8rem;
+}
+.assistant-message > :last-child,
+.assist .assistant-message p:last-child {
+  margin-bottom: 0;
+}
+.assistant-message ul,
+.assistant-message ol {
+  margin: 0.5rem 0 0.9rem;
+  padding-left: 1.3rem;
+}
+.assistant-message li + li {
+  margin-top: 0.35rem;
+}
+.assistant-message code {
+  background: var(--rose);
+  border-radius: 4px;
+  padding: 0.1rem 0.25rem;
+}
+.assistant-message pre {
+  overflow-x: auto;
+  padding: 0.8rem;
+  background: var(--rose);
+  border-radius: 8px;
+}
+.assistant-message pre code {
+  padding: 0;
+}
+.chat-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+.chat-table-scroll table {
+  border-collapse: collapse;
+  min-width: 520px;
+  font-size: 0.85rem;
+}
+.chat-table-scroll th,
+.chat-table-scroll td {
+  padding: 0.5rem;
+  border: 1px solid var(--rose);
+  text-align: left;
+  vertical-align: top;
 }
 .sg {
   display: flex;

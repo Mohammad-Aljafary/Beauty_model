@@ -273,7 +273,7 @@ export function initScrollAnimations() {
       },
     });
 
-    // Scene 7 → 8: cards step aside, chat rises into the space
+    // Scene 7 → 8: cards step aside as the chat section arrives
     connect(7);
     gsap.fromTo(
       '.card',
@@ -288,32 +288,8 @@ export function initScrollAnimations() {
         scrollTrigger: sc('#assistant', 'top 100%', 'top 25%', 2.2),
       },
     );
-    gsap.fromTo(
-      '.chat',
-      { y: 160, scale: 0.92, opacity: 0 },
-      {
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        ease: 'power2.out',
-        scrollTrigger: sc('#assistant', 'top 95%', 'top 25%', 2.2),
-      },
-    );
-
-    // Scene 8 → 9: the chat shrinks away while a circle opens into the closing scene
+    // Scene 8 → 9: a circle opens into the closing scene
     connect(8);
-    gsap.fromTo(
-      '.chat',
-      { y: 0, scale: 1, opacity: 1 },
-      {
-        y: -140,
-        scale: 0.5,
-        opacity: 0,
-        ease: 'power1.inOut',
-        immediateRender: false,
-        scrollTrigger: sc('#start', 'top 105%', 'top 30%', 2.2),
-      },
-    );
     gsap.fromTo(
       '.cta .o1',
       { scale: 0.1 },

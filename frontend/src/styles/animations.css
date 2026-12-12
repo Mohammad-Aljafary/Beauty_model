@@ -21,8 +21,7 @@ section {
 .trav,
 .pc,
 .chip,
-.card,
-.chat {
+.card {
   will-change: transform;
 }
 @media (max-width: 820px) {

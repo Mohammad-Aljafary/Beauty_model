@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import Reveal from './Reveal';
-export default function Assistant() {
+import { post } from '../api';
+
+const markdownPlugins = [remarkGfm];
+
+export default function Assistant({ profile }) {
   const [v, setV] = useState('');
+  const [loading, setLoading] = useState(false);
   const [m, setM] = useState([
     {
       u: 0,
-      t: 'Welcome. Every recommendation has a reason, and I’m happy to walk you through it. Ask me about any product you see.',
+      t: 'Ask me for products by skin type, category, price, or ingredients. You can change any preference in your next message.',
     },
   ]);
   const end = useRef();
@@ -13,17 +20,28 @@ export default function Assistant() {
     const b = end.current;
     b.scrollTop = b.scrollHeight;
   }, [m]);
-  const send = (e) => {
+  const send = async (e) => {
     e.preventDefault();
     const t = v.trim();
-    if (!t) return;
-    // UI prototype only: no AI backend. Replace this with a real API call later.
-    setM((x) => [
-      ...x,
-      { u: 1, t },
-      { u: 0, t: 'Thanks for your message. I’m still under development, so I can’t answer yet.' },
-    ]);
+    if (!t || loading) return;
+    setM((x) => [...x, { u: 1, t }]);
     setV('');
+    setLoading(true);
+    try {
+      const history = m
+        .slice(1)
+        .slice(-8)
+        .map((item) => ({
+          role: item.u ? 'user' : 'assistant',
+          content: item.t.slice(0, 2000),
+        }));
+      const data = await post('/api/v1/chat', { ...(profile || {}), message: t, history });
+      setM((x) => [...x, { u: 0, t: data.answer }]);
+    } catch (error) {
+      setM((x) => [...x, { u: 0, t: error.message }]);
+    } finally {
+      setLoading(false);
+    }
   };
   return (
     <section id="assistant" className="assist">
@@ -34,10 +52,28 @@ export default function Assistant() {
       </Reveal>
       <div className="chat">
         <div className="ch">Skin assistant</div>
+        {!profile && (
+          <p className="note">You can ask for products here, even before using the form.</p>
+        )}
         <div className="msgs" aria-live="polite" ref={end}>
           {m.map((x, i) => (
-            <div key={i} className={'m' + (x.u ? ' u' : '')}>
-              {x.t}
+            <div key={i} className={'m' + (x.u ? ' u' : '') + (!x.u ? ' assistant-message' : '')}>
+              {x.u ? (
+                x.t
+              ) : (
+                <ReactMarkdown
+                  remarkPlugins={markdownPlugins}
+                  components={{
+                    table: ({ node, ...props }) => (
+                      <div className="chat-table-scroll">
+                        <table {...props} />
+                      </div>
+                    ),
+                  }}
+                >
+                  {x.t}
+                </ReactMarkdown>
+              )}
             </div>
           ))}
         </div>
@@ -47,9 +83,10 @@ export default function Assistant() {
             onChange={(e) => setV(e.target.value)}
             placeholder="Ask about a recommendation"
             aria-label="Message"
+            disabled={loading}
           />
-          <button className="btn" type="submit">
-            Send
+          <button className="btn" type="submit" disabled={loading}>
+            {loading ? 'Thinking…' : 'Send'}
           </button>
         </form>
       </div>

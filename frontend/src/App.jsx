@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { initScrollAnimations, refreshOnReady } from './animations/scrollAnimations';
 import Progress from './components/Progress';
 import Hero from './components/Hero';
@@ -11,6 +11,7 @@ import Products from './components/Products';
 import Assistant from './components/Assistant';
 import Closing from './components/Closing';
 export default function App() {
+  const [profile, setProfile] = useState(null);
   useEffect(() => {
     const mm = initScrollAnimations(),
       stop = refreshOnReady();
@@ -32,8 +33,8 @@ export default function App() {
         <Problem />
         <Solution />
         <Process />
-        <Products />
-        <Assistant />
+        <Products onProfileChange={setProfile} />
+        <Assistant profile={profile} />
         <Closing />
       </main>
       <footer>Cosmetic Product Recommender · Capstone project</footer>
